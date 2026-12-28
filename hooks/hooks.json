@@ -1,0 +1,15 @@
+{
+  "description": "Load the commit-message rule at the start of every session",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/commit-message.md\""
+          }
+        ]
+      }
+    ]
+  }
+}
