@@ -1,0 +1,14 @@
+{
+  "name": "ozone-maintainer-agent-toolkit",
+  "description": "Skills, commands, and agents for contributing to Apache Ozone (apache/ozone).",
+  "owner": {
+    "name": "Rajesh"
+  },
+  "plugins": [
+    {
+      "name": "ozone-toolkit",
+      "source": "./",
+      "description": "Review and contributor-workflow skills for the apache/ozone repository."
+    }
+  ]
+}
