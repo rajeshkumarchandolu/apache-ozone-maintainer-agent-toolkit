@@ -2,7 +2,7 @@
 Standardized AI agent plugin for Apache Ozone. Provides a collection of skills, commands, and agents designed to accelerate development, maintenance, and contributor workflows.
 
 Everything here targets one repository: [apache/ozone](https://github.com/apache/ozone)
-(`git@github.com:apache/ozone.git`). See [AGENTS.md](AGENTS.md).
+(`git@github.com:apache/ozone.git`).
 
 ## What's inside
 
