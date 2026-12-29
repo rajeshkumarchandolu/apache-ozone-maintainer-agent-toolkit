@@ -8,7 +8,7 @@ A Claude Code **plugin** (`ozone-maintainer`) and its **marketplace**, in one re
 
 - It holds **no Ozone source code**. Ozone lives in apache/ozone. This repo only holds tools that read it.
 - It is built for Ozone only. Do not generalise anything to other repositories.
-- The `ozone-pr-review` skill reads a PR through a read-only GitHub MCP server (`.mcp.json`; the token comes from the sensitive `github_token` setting in `plugin.json`), applies each rule file, and reports.
+- The `ozone-pr-review` skill reads a PR through a read-only GitHub MCP server (`.mcp.json`; the PAT comes from the sensitive `github_pat` setting in `plugin.json`), applies each rule file, and reports.
 - Two commands help a contributor on the way to committer. `review-today` (`commands/review-today.md`) picks 2 PRs to review a day, and `quick-task` (`commands/quick-task.md`) picks one quick Jira task. They read Jira through a second read-only MCP server (`jira` in `.mcp.json`; the token comes from the sensitive `jira_token` setting in `plugin.json`) and PRs through the GitHub server.
 
 **What reaches whom:** this file only reaches agents working in this repo. An agent running the plugin in someone's Ozone checkout never sees it. That agent gets only the skill, its rules, the command, and the SessionStart hook. Anything the plugin must do at runtime belongs in those files, not here.
@@ -45,7 +45,7 @@ claude --plugin-dir .      # try the plugin from this checkout; run /reload-plug
 ## Always
 
 - Stay read-only on GitHub and Jira: never comment, approve, label, transition, assign, or trigger workflows. The only write a command may make is the history file of `review-today`.
-- Keep secrets out of files and chat. Both tokens (`github_token`, `jira_token`) are sensitive `userConfig` values.
+- Keep secrets out of files and chat. Both tokens (`github_pat`, `jira_token`) are sensitive `userConfig` values.
 
 ## Commits and PRs
 

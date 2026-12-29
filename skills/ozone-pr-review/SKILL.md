@@ -18,7 +18,7 @@ Reviews a pull request in apache/ozone (`git@github.com:apache/ozone.git`). Read
 
 **Steps**
 
-1. Read the PR with the GitHub tools from this plugin: `pull_request_read` (details, changed files, diff, check runs), `actions_list` and `actions_get` (workflow runs and jobs), `get_job_logs`, and `get_file_contents`. If the tools are missing or return 401/403, tell the user to enter their GitHub token under `/plugin` > ozone-maintainer, then stop. Never ask for the token in chat.
+1. Read the PR with the GitHub tools from this plugin: `pull_request_read` (details, changed files, diff, check runs), `actions_list` and `actions_get` (workflow runs and jobs), `get_job_logs`, and `get_file_contents`. If the tools are missing or return 401/403, tell the user to enter their GitHub PAT under `/plugin` > ozone-maintainer, then stop. Never ask for the PAT in chat.
 2. Read every file in the `rules/` folder next to this file (`${CLAUDE_SKILL_DIR}/rules/`), in filename order. Each file is one check. Check the PR against each one.
 3. Give the user a gist to check before the full report: at most 5 lines, for someone new to Ozone who has only seen this PR. Cover why the change exists (the JIRA issue), which Ozone component it touches (say in a few words what that component does), what the change does, and any flaws you see (say so if you see none).
 4. Report each rule as OK, Concern, Blocker, or Not verified. Give evidence (`path:line` or job name) and one sentence on why it matters. Never claim what you did not verify.
