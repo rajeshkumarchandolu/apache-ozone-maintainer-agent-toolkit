@@ -1,11 +1,11 @@
 {
-  "name": "ozone-toolkit",
-  "displayName": "Ozone Toolkit",
-  "description": "Review and contributor-workflow skills for the apache/ozone repository. Bundles a read-only GitHub MCP server.",
+  "name": "ozone-maintainer",
+  "displayName": "Ozone Maintainer",
+  "description": "Maintainer skills for the apache/ozone repository, starting with PR review. Bundles a read-only GitHub MCP server.",
   "author": {
     "name": "Rajesh"
   },
-  "keywords": ["apache-ozone", "ozone", "pr-review", "ci", "testing"],
+  "keywords": ["apache-ozone", "ozone", "maintainer", "pr-review", "ci", "testing"],
   "userConfig": {
     "github_token": {
       "type": "string",

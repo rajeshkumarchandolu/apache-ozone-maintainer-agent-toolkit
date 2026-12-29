@@ -10,7 +10,7 @@ This repository is a Claude Code plugin marketplace.
 
 | Plugin | Skill | Invoke | What it does |
 |---|---|---|---|
-| `ozone-toolkit` | `ozone-pr-review` | `/ozone-toolkit:ozone-pr-review <PR>` | Reviews an apache/ozone PR: (1) is the changed code covered by tests, and what did the author do; (2) do the new tests actually run in Ozone's CI, and is anything slow |
+| `ozone-maintainer` | `ozone-pr-review` | `/ozone-maintainer:ozone-pr-review <PR>` | Reviews an apache/ozone PR: (1) is the changed code covered by tests, and what did the author do; (2) do the new tests actually run in Ozone's CI, and is anything slow |
 
 The review is read-only. It never comments on or changes the PR.
 
@@ -20,7 +20,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add <path-to-this-repo or owner/repo>
-/plugin install ozone-toolkit@ozone-maintainer-agent-toolkit
+/plugin install ozone-maintainer@ozone-maintainer-agent-toolkit
 ```
 
 When the plugin is enabled, Claude Code asks for a **GitHub token**. It is stored as a sensitive
@@ -36,8 +36,8 @@ far as needed.
 Say "review PR 1234" or paste a PR link, or invoke the skill directly with a PR link or number:
 
 ```
-/ozone-toolkit:ozone-pr-review 1234
-/ozone-toolkit:ozone-pr-review https://github.com/apache/ozone/pull/1234
+/ozone-maintainer:ozone-pr-review 1234
+/ozone-maintainer:ozone-pr-review https://github.com/apache/ozone/pull/1234
 ```
 
 ## Extend
