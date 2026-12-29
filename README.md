@@ -8,11 +8,15 @@ Everything here targets one repository: [apache/ozone](https://github.com/apache
 
 This repository is a Claude Code plugin marketplace.
 
-| Plugin | Skill | Invoke | What it does |
+| Plugin | Skill or command | Invoke | What it does |
 |---|---|---|---|
 | `ozone-maintainer` | `ozone-pr-review` | `/ozone-maintainer:ozone-pr-review <PR>` | Reviews an apache/ozone PR: (1) is the changed code covered by tests, and what did the author do; (2) do the new tests actually run in Ozone's CI, and is anything slow |
+| `ozone-maintainer` | `review-today` | `/ozone-maintainer:review-today` | Picks the 2 PRs to review today: one on a Blocker or Critical Jira issue, one small and quick. A pick comes back until you review or comment on it |
+| `ozone-maintainer` | `quick-task` | `/ozone-maintainer:quick-task` | Picks one quick, unclaimed HDDS Jira task for a new contributor, plus two runner-ups |
 
-The review is read-only. It never comments on or changes the PR.
+All three are read-only on GitHub and Jira. They never comment on, assign, or change a PR or a Jira issue.
+You post your own review and claim your own task. The one thing written is the history file of
+`review-today` (see below).
 
 ## Install
 
@@ -23,13 +27,22 @@ In Claude Code:
 /plugin install ozone-maintainer@ozone-maintainer-agent-toolkit
 ```
 
-When the plugin is enabled, Claude Code asks for a **GitHub token**. It is stored as a sensitive
-value (not in any file in this repo) and is used by the bundled GitHub MCP server, which is
-configured read-only.
+When the plugin is enabled, Claude Code asks for two tokens: a **GitHub token** and an **Apache Jira
+token**. Both are stored as sensitive values (not in any file in this repo). They are used by the
+bundled GitHub and Jira MCP servers, which are configured read-only.
 
-Create the token at https://github.com/settings/personal-access-tokens. Start with read-only access
-to public repositories. If a call returns 403 (for example on workflow logs), widen the token only as
-far as needed.
+Create the GitHub token at https://github.com/settings/personal-access-tokens. Start with read-only
+access to public repositories. If a call returns 403 (for example on workflow logs), widen the token
+only as far as needed.
+
+Create the Jira token in your profile on https://issues.apache.org/jira, under Personal Access
+Tokens. Unlike the GitHub token, a Jira token cannot be limited to read-only: it carries all the
+permissions of your account. The Jira server is started read-only with only the search and get tools
+turned on, but treat the token as sensitive and revoke it in Jira if it leaks.
+
+The Jira server is the community [mcp-atlassian](https://github.com/sooperset/mcp-atlassian) package,
+pinned to one version in `.mcp.json`. It starts through `uvx`, so [uv](https://docs.astral.sh/uv/)
+must be installed. Without `uv`, the Jira tools do not load.
 
 ## Use
 
@@ -39,6 +52,35 @@ Say "review PR 1234" or paste a PR link, or invoke the skill directly with a PR 
 /ozone-maintainer:ozone-pr-review 1234
 /ozone-maintainer:ozone-pr-review https://github.com/apache/ozone/pull/1234
 ```
+
+### On the way to committer
+
+Reviews and patches are how a contributor becomes a committer. Two commands remove the "what should I
+look at today?" step.
+
+```
+/ozone-maintainer:review-today
+/ozone-maintainer:quick-task
+```
+
+`review-today` gives you 2 PRs to review: one that fixes a Blocker or Critical issue, and one small PR.
+Each pick ends with a ready-to-run `ozone-pr-review` line for the gist. A pick is shown again until you
+review or comment on it, and then a new PR takes its place. PRs are matched to Jira issues by the key in
+the PR title. To drop a PR you do not want, add `skip`:
+
+```
+/ozone-maintainer:review-today skip 1234 5678
+```
+
+`review-today` remembers what it showed you in `~/.claude/plugins/data/<plugin id>/review-today-history.txt`
+(dates, PR numbers and slot names only). Delete that file to start over. Claude Code asks before it writes
+the file.
+
+`quick-task` gives you one unassigned HDDS issue that looks quick, plus two runner-ups. Few issues carry a
+beginner label, so it reads each candidate before choosing. To claim the task, comment on the Jira issue
+yourself.
+
+The review time and task effort it shows are guesses.
 
 ## Extend
 

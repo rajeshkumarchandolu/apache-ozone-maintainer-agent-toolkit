@@ -1,16 +1,23 @@
 {
   "name": "ozone-maintainer",
   "displayName": "Ozone Maintainer",
-  "description": "Maintainer skills for the apache/ozone repository, starting with PR review. Bundles a read-only GitHub MCP server.",
+  "description": "Skills and commands for working on apache/ozone: PR review, a daily pick of PRs to review, and a quick Jira task to take, on the way to committer. Bundles read-only GitHub and Apache Jira MCP servers.",
   "author": {
     "name": "Rajesh"
   },
-  "keywords": ["apache-ozone", "ozone", "maintainer", "pr-review", "ci", "testing"],
+  "keywords": ["apache-ozone", "ozone", "maintainer", "pr-review", "ci", "testing", "jira", "committer", "contributor"],
   "userConfig": {
     "github_token": {
       "type": "string",
       "title": "GitHub token (read-only use)",
-      "description": "Personal access token used by the bundled GitHub MCP server to read apache/ozone pull requests and CI runs. The server is configured read-only. Create one at https://github.com/settings/personal-access-tokens (public repositories, read-only is the place to start).",
+      "description": "Personal access token used by the bundled GitHub MCP server to read apache/ozone pull requests and CI runs, and to look up your own login. The server is configured read-only. Create one at https://github.com/settings/personal-access-tokens (public repositories, read-only is the place to start).",
+      "sensitive": true,
+      "required": true
+    },
+    "jira_token": {
+      "type": "string",
+      "title": "Apache Jira token (read-only use)",
+      "description": "Personal access token for https://issues.apache.org/jira, used by the bundled Jira MCP server to read HDDS issues. A Jira token cannot be limited to read-only: it carries all the permissions of your account. The server is configured read-only and exposes only search and get. Create one in your Jira profile under Personal Access Tokens, and revoke it there if it leaks. The server runs through uvx, so uv must be installed.",
       "sensitive": true,
       "required": true
     }

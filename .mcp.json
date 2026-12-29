@@ -5,8 +5,18 @@
       "url": "https://api.githubcopilot.com/mcp/",
       "headers": {
         "Authorization": "Bearer ${user_config.github_token}",
-        "X-MCP-Toolsets": "pull_requests,repos,actions",
+        "X-MCP-Toolsets": "context,pull_requests,repos,actions",
         "X-MCP-Readonly": "true"
+      }
+    },
+    "jira": {
+      "command": "uvx",
+      "args": ["mcp-atlassian@0.25.2"],
+      "env": {
+        "JIRA_URL": "https://issues.apache.org/jira",
+        "JIRA_PERSONAL_TOKEN": "${user_config.jira_token}",
+        "READ_ONLY_MODE": "true",
+        "ENABLED_TOOLS": "jira_search,jira_get_issue"
       }
     }
   }
