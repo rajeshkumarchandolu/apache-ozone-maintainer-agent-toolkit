@@ -27,16 +27,24 @@ In Claude Code:
 /plugin install ozone-maintainer@ozone-maintainer-agent-toolkit
 ```
 
-When the plugin is enabled, Claude Code asks for two tokens: a **GitHub token** and an **Apache Jira
+When the plugin is enabled, Claude Code asks for two tokens: a **GitHub PAT** and an **Apache Jira
 token**. Both are stored as sensitive values (not in any file in this repo). They are used by the
 bundled GitHub and Jira MCP servers, which are configured read-only.
 
-Create the GitHub token at https://github.com/settings/personal-access-tokens. Start with read-only
-access to public repositories. If a call returns 403 (for example on workflow logs), widen the token
-only as far as needed.
+Create the GitHub PAT at https://github.com/settings/personal-access-tokens as a fine-grained token:
+
+- Repository access: **Only select repositories**, and pick your fork of apache/ozone. You cannot
+  select apache/ozone itself, because you can only pick repositories owned by your account or an
+  organization you belong to.
+- Repository permissions: **Contents**, **Pull requests** and **Actions**, each **Read-only**.
+  Metadata is added automatically. Do not grant write access to anything.
+
+The fork does not give the PAT access to apache/ozone. Reads of apache/ozone come from the
+public-repository access that every fine-grained PAT has. If a call returns 403 (for example on
+workflow logs), widen the PAT only as far as needed.
 
 Create the Jira token in your profile on https://issues.apache.org/jira, under Personal Access
-Tokens. Unlike the GitHub token, a Jira token cannot be limited to read-only: it carries all the
+Tokens. Unlike the GitHub PAT, a Jira token cannot be limited to read-only: it carries all the
 permissions of your account. The Jira server is started read-only with only the search and get tools
 turned on, but treat the token as sensitive and revoke it in Jira if it leaks.
 
