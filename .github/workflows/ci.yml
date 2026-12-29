@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: claude plugin validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # npm dist-tag: "latest" tracks the newest release. If a new release ever breaks CI,
+      # pin a number here (for example "2.1.352") until it is fixed.
+      CLAUDE_CODE_VERSION: "latest"
+      DISABLE_AUTOUPDATER: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Claude Code
+        run: |
+          npm install --prefix "$RUNNER_TEMP/claude" "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          echo "$RUNNER_TEMP/claude/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Show version
+        run: claude --version
+
+      # The repo root holds both the marketplace and the plugin, so this validates both.
+      - name: Validate marketplace and plugin
+        run: claude plugin validate .
